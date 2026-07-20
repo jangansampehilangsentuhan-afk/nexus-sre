@@ -1,0 +1,27 @@
+name: Docker Image CI
+
+on:
+
+  push:
+
+    branches: [ "main" ]
+
+  pull_request:
+
+    branches: [ "main" ]
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout source
+
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+
+        run: docker build -t nexus-sre .
